@@ -70,14 +70,62 @@ def recursion_bubble_sort(nums: List[int], i: int = 0, n=None):
     return recursion_bubble_sort(nums, i + 1, n)
 
 
+def insertion_sort(nums: List[int]):
+    """
+    Time Complexity -> O(n^2)
+    Space Complexity -> O(1)
+    """
+    n = len(nums)
+
+    for i in range(1, n):
+        key = nums[i]
+        j = i - 1
+
+        while j >= 0 and nums[j] > key:
+            nums[j + 1] = nums[j]
+            j -= 1
+
+        nums[j + 1] = key
+
+
+def recursive_insertion_sort(nums: list[int], n: int | None = None) -> None:
+    if n is None:
+        n = len(nums)
+
+    # Base case: an array of size 0 or 1 is already sorted
+    if n <= 1:
+        return
+
+    # 1. Recursively sort the first n - 1 elements
+    recursive_insertion_sort(nums, n - 1)
+
+    # 2. Insert the nth element (index n - 1) into the sorted subarray
+    last = nums[n - 1]
+    j = n - 2
+
+    while j >= 0 and nums[j] > last:
+        nums[j + 1] = nums[j]
+        j -= 1
+
+    nums[j + 1] = last
+
+
 if __name__ == "__main__":
     print(selection_sort([4, 1, 7, 2]))
     print(selection_sort([5, 3, 7, 1, 2, 33, 87, 12, 43]))
 
     print(bubble_sort([4, 1, 7, 2]))
 
-    arr = [3, 1, 9]
+    arr = [3, 1, 9, 0]
 
     recursion_bubble_sort(arr)
 
+    print(arr)
+
+    arr = [3, 5, 1, 6, 2]
+    insertion_sort(arr)
+    print(arr)
+
+    arr = [3, 5, 1]
+    recursive_insertion_sort(arr, len(arr))
     print(arr)
